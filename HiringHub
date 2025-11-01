@@ -1,0 +1,52 @@
+# hiring_hub.py
+
+candidates = []
+
+while True:
+    print("\n--- Hiring Hub ---")
+    print("1. Add Candidate")
+    print("2. View All Candidates")
+    print("3. Search Candidate by Skill")
+    print("4. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        name = input("Enter candidate name: ")
+        role = input("Enter role applied for: ")
+        skills = input("Enter skills (comma separated): ")
+        
+        candidate = {
+            "name": name,
+            "role": role,
+            "skills": [s.strip().lower() for s in skills.split(",")]
+        }
+
+        candidates.append(candidate)
+        print("Candidate added ✅")
+
+    elif choice == "2":
+        if not candidates:
+            print("No candidates yet")
+        else:
+            print("\n--- Candidates List ---")
+            for i,c in enumerate(candidates):
+                print(f"{i+1}. {c['name']} | Role: {c['role']} | Skills: {', '.join(c['skills'])}")
+
+    elif choice == "3":
+        skill_search = input("Enter skill to search: ").lower()
+        found = False
+
+        for c in candidates:
+            if skill_search in c["skills"]:
+                print(f"✔ {c['name']} fits this skill ({skill_search}) for {c['role']}")
+                found = True
+        
+        if not found:
+            print("No candidate found with that skill")
+
+    elif choice == "4":
+        print("Good Bye!")
+        break
+    else:
+        print("Invalid option")
